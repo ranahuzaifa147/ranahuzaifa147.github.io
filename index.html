@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Huzaifa Mahmood</title>
+<meta name="description" content="Muhammad Huzaifa Mahmood, agronomist and PhD student at the University of Bologna working in precision agriculture: soil sensing, precision irrigation, precision spraying and machine learning for crops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, academic; lots of air.
+   IDEA: a field survey sheet. The page reads like a soil conductivity map with its legend and notes.
+   PICTURE: a wide EM38-style conductivity map with survey transects and sampling sites.
+   COLOUR and TYPE: white ground, deep field green, a yellow-to-teal map ramp; Newsreader titles, Inter text.
+   LAYOUT: full-bleed map band, name card anchored on it, then sections with hanging labels in a left column. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1914);--ink:light-dark(#14231b,#e6eee8);--mute:light-dark(#5b6b62,#9db0a5);--line:light-dark(#e3e9e5,#22342a);--green:light-dark(#1d4a34,#173b2a);--link:light-dark(#1f7a5c,#7fd1ad);--card:light-dark(#ffffff,#13211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(40px,6vw,88px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:19px;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--line)}
+@media(max-width:700px){.top .wrap{padding-block:6px}.nav{width:100%;margin-inline:-12px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">M. Huzaifa Mahmood</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#cv">CV</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--green);color:#fff}
+.map{position:relative;height:clamp(300px,46vw,520px);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legend{position:absolute;right:max(5vw,18px);top:20px;background:rgba(10,24,17,.72);backdrop-filter:blur(6px);color:#e9f2ec;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.3}
+.ramp{display:flex;height:10px;width:170px;border-radius:3px;overflow:hidden;margin:6px 0 4px}
+.ramp i{flex:1}
+.ticks{display:flex;justify-content:space-between;color:#b9cdc1}
+.idcard{position:relative;margin-top:calc(-1 * clamp(90px,12vw,150px));padding-bottom:clamp(32px,4vw,56px)}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,36px);max-width:1000px;box-shadow:0 18px 50px rgba(0,0,0,.18);display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.portrait{margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--line)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.field{display:inline-block;font-size:14px;font-weight:600;color:var(--link);margin-bottom:10px}
+@media(max-width:680px){.card{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}}
+.card h1{font-size:clamp(34px,5vw,52px)}
+.role{margin:12px 0 0;font-size:18px;color:var(--mute)}
+.lead{margin:18px 0 0;font-size:17px;max-width:64ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.btn:hover{border-color:var(--link);color:var(--link)}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff}
+.hint{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:600px){.legend{top:auto;bottom:100px;right:16px}.idcard{margin-top:-80px}}
+</style>
+<section class="hero" id="top">
+  <div class="map" aria-hidden="true">
+    <svg id="ec" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="legend">
+      Apparent soil EC<br>
+      <div class="ramp"><i style="background:#f3e27a"></i><i style="background:#c9dc6e"></i><i style="background:#8fca72"></i><i style="background:#4fae7f"></i><i style="background:#2a8a85"></i><i style="background:#22607a"></i></div>
+      <div class="ticks"><span>low</span><span>high</span></div>
+    </div>
+  </div>
+  <div class="wrap idcard">
+    <div class="card">
+      <figure class="portrait"><img src="img/portrait.jpg" alt="Muhammad Huzaifa Mahmood at his MSc graduation, University of Bologna" width="640" height="800"></figure>
+      <div>
+        <span class="field">Precision agriculture · Agronomy</span>
+        <h1>Muhammad Huzaifa Mahmood</h1>
+        <p class="role">PhD student in Agronomy and Field Crops, University of Bologna (DISTAL)</p>
+        <p class="lead">I am an agronomist working in precision agriculture. I study how sensors, data and smart machines can make crop management site-specific: mapping soil variability, scheduling irrigation from soil probes, matching spray rates to the canopy, and modelling crop health with machine learning. My work is rooted in field trials in arable crops, orchards and vineyards at the Universities of Bologna and Turin.</p>
+        <div class="links">
+          <a class="btn main" href="mailto:m.mahmood@unibo.it">Email</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=Y4HiUmcAAAAJ">Google Scholar</a>
+          <a class="btn" href="https://www.researchgate.net/profile/Muhammad-Huzaifa-Mahmood">ResearchGate</a>
+          <a class="btn" href="https://orcid.org/0000-0001-7303-1500">ORCID</a>
+          <a class="btn" href="https://www.linkedin.com/in/ranahuzaifa147/">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,64px);border-top:1px solid var(--line);padding-top:clamp(28px,3vw,40px)}
+.sec>h2{font-size:clamp(28px,3.2vw,36px)}
+.sec .note{display:block;font-size:14px;color:var(--mute);margin-top:10px;font-family:Inter,sans-serif;font-weight:400;line-height:1.5}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin:0;padding:0;list-style:none}
+.topics h3{font-size:22px;margin-bottom:8px}
+.topics p{margin:0}
+.topics .with{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+.sw{display:inline-block;width:28px;height:6px;border-radius:3px;margin-bottom:12px}
+@media(max-width:600px){.topics{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research">
+  <div class="wrap sec">
+    <h2>Research<span class="note">Agronomy and field crops, made precise with sensors, data and machines.</span></h2>
+    <ul class="topics">      <li>
+        <span class="sw" style="background:#4fae7f"></span>
+        <h3>Proximal soil sensing and site-specific agronomy</h3>
+        <p>Electromagnetic induction (EM38) surveys of arable fields to map apparent electrical conductivity, design soil sampling schemes and delineate management zones.</p>
+        <span class="with">PhD work, agronomy group of Prof. Lorenzo Barbanti</span>
+      </li>
+      <li>
+        <span class="sw" style="background:#2a8a85"></span>
+        <h3>Precision irrigation in orchards</h3>
+        <p>The SMARTER probe system for pear and kiwifruit orchards, which raises water-use efficiency by optimising the wetted soil volume.</p>
+        <span class="with">With Prof. Moreno Toselli and Prof. Elena Baldi</span>
+      </li>
+      <li>
+        <span class="sw" style="background:#8fca72"></span>
+        <h3>Soil, nutrients and vineyards</h3>
+        <p>Organic amendments and mineral fertilisers for vineyard soil (HERA), vine molecular response and soil microbial communities (EMERGE, PRIN "From Farm to Glass"), and nutritional profiling of walnut fruits.</p>
+        <span class="with">DISTAL, University of Bologna</span>
+      </li>
+      <li>
+        <span class="sw" style="background:#22607a"></span>
+        <h3>Precision spraying and drift</h3>
+        <p>Spray drift trials with tractor-mounted sprayers and a fixed-point spraying system, drone versus manual spraying in steep "heroic" vineyards, and the environmental impact of unmanned aerial spray systems: deposition, ground losses and bystander exposure.</p>
+        <span class="with">University of Turin (DiSAFA), AGRITECH project</span>
+      </li>
+      <li>
+        <span class="sw" style="background:#c9dc6e"></span>
+        <h3>Variable rate application</h3>
+        <p>Algorithms that set the spray application rate according to canopy density, so that plant protection products follow the crop rather than a fixed dose.</p>
+        <span class="with">With Prof. Fabrizio Gioelli, AGRITECH</span>
+      </li>
+      <li>
+        <span class="sw" style="background:#f3e27a"></span>
+        <h3>AI and machine learning</h3>
+        <p>Predictive models for plant disease outbreaks from historical farm data, and reviews of AI for precision agriculture, smart farming and water management.</p>
+        <span class="with">MSc thesis at xFarm Technologies; book chapters</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.pubgroup+.pubgroup{margin-top:34px}
+.pubgroup h3{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.yr{font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;line-height:1.25;color:var(--link);white-space:nowrap}
+.pubs .t{font-weight:500;line-height:1.45}
+.pubs .a,.pubs .v{color:var(--mute);font-size:15px;line-height:1.5;margin-top:3px}
+.pubs .a b{color:var(--ink);font-weight:600}
+.pubs .v a{overflow-wrap:anywhere}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filter button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.filter span{opacity:.6;margin-left:4px}
+@media(max-width:480px){.pubs li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="publications" style="padding-top:0">
+  <div class="wrap sec">
+    <h2>Publications<span class="note">Book chapters, journal articles, conference papers and submitted manuscripts.</span></h2>
+    <div>
+      <div class="filter" role="group" aria-label="Filter publications" id="filter"></div>
+      <div id="publist"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl .when{font-size:15px;color:var(--mute);white-space:nowrap}
+.tl h3{font-size:21px}
+.tl p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.sub{margin:36px 0 4px;font-size:14px;font-weight:600;color:var(--mute)}
+.sub:first-child{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:36px}
+.facts h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--mute)}
+.facts ul{margin:0;padding-left:18px}
+.facts li{margin:4px 0}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="cv" style="padding-top:0">
+  <div class="wrap sec">
+    <h2>Experience and Education</h2>
+    <div>
+      <h4 class="sub">Positions</h4>
+      <ul class="tl">
+        <li><span class="when">2026 – present</span><div><h3>PhD student, Agronomy</h3><p>University of Bologna, DISTAL. Supervisor: Prof. Lorenzo Barbanti</p></div></li>
+        <li><span class="when">Mar 2025 – Feb 2026</span><div><h3>Research Fellow (Assegnista di ricerca)</h3><p>University of Bologna. Fruit tree and orchard management: soil and nutrient analysis, DNA and RNA extraction, precision technologies for sustainable orchards</p></div></li>
+        <li><span class="when">Jun 2024 – Feb 2025</span><div><h3>Research Fellow (Borsista)</h3><p>University of Turin, DiSAFA. Field trials on sprayer performance and spray drift, evaluation of a fixed-point spraying system for vineyards, IPM strategies</p></div></li>
+        <li><span class="when">May 2023 – May 2024</span><div><h3>MSc thesis internship</h3><p>xFarm Technologies, Milan. Machine learning models for predicting plant disease outbreaks, with the agronomic team</p></div></li>
+        <li><span class="when">Dec 2021 – Jul 2023</span><div><h3>Teaching Assistant (Tutor)</h3><p>University of Bologna. Course support and tutoring for international students of the PASA programme</p></div></li>
+      </ul>
+      <h4 class="sub">Degrees</h4>
+      <ul class="tl">
+        <li><span class="when">MSc</span><div><h3>Precise and Sustainable Agriculture</h3><p>University of Bologna, 110/110 cum laude</p><p>Thesis: Predictive modelling for plant disease outbreaks using machine learning algorithms</p><p>Supervisor: Prof. Claudio Ratti</p></div></li>
+        <li><span class="when">BSc (Hons)</span><div><h3>Agriculture (Agronomy)</h3><p>University of Agriculture, Faisalabad, Pakistan. CGPA 3.55/4.00</p></div></li>
+      </ul>
+      <div class="facts">
+        <div>
+          <h4>Scholarships and awards</h4>
+          <ul>
+            <li>Research Fellow scholarship, University of Bologna (2025)</li>
+            <li>Research Fellow scholarship, University of Turin (2024)</li>
+            <li>Tutor scholarships, University of Bologna (2021 to 2023)</li>
+            <li>Scholarship from the Government of Punjab</li>
+            <li>Gold Medal and University Colour, University of Agriculture, Faisalabad</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Skills</h4>
+          <ul>
+            <li>Python, R, QGIS, Tableau</li>
+            <li>Data analysis, mapping and spatial analysis</li>
+            <li>Field trials: spray drift, deposition, soil and plant sampling</li>
+            <li>Lab: soil and nutrient analysis, DNA and RNA extraction</li>
+            <li>Languages: English, Italian, Urdu, Punjabi, Hindi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--mute);font-size:15px;white-space:nowrap}
+@media(max-width:480px){.news li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section class="band" id="news" style="padding-top:0">
+  <div class="wrap sec">
+    <h2>News</h2>
+    <ul class="news">
+      <li><time>2026</time><span>Abstract on the SMARTER probe system for pear orchards presented at the EGU General Assembly 2026, Vienna.</span></li>
+      <li><time>2026</time><span>Two book chapters published by Springer, on climate change adaptation and on AI-driven precision agriculture.</span></li>
+      <li><time>Mar 2026</time><span>Started my PhD in agronomy at the University of Bologna.</span></li>
+      <li><time>2025</time><span>Paper on a variable rate sprayer algorithm at the AIIA 2025 International Conference, Reggio Calabria.</span></li>
+      <li><time>Ongoing</time><span>Writing a critical review on autonomous agricultural robots.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr);gap:18px;align-items:stretch}
+.life figure{margin:0;border-radius:12px;overflow:hidden;background:var(--line)}
+.life img{width:100%;height:100%;object-fit:cover;display:block}
+.life .txt{display:flex;flex-direction:column;justify-content:center}
+.life p{margin:0 0 12px}
+@media(max-width:760px){.life{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.life .txt{grid-column:1/-1}}
+.gal{margin-top:30px}
+.gal .filter{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.grid button{all:unset;display:block;width:100%;cursor:pointer;border-radius:10px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--line)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.grid button:hover img{transform:scale(1.04)}
+.grid button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.grid span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:13px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.lb{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);width:100%}
+.lb::backdrop{background:rgba(6,14,10,.9)}
+.lb figure{margin:0;display:grid;gap:10px;justify-items:center}
+.lb img{max-width:100%;max-height:78vh;border-radius:8px;display:block}
+.lb figcaption{color:#e8f1eb;font-size:15px;text-align:center}
+.lbbar{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.lbbar button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.lbbar button:focus-visible{outline:2px solid #7fd1ad;outline-offset:2px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="beyond" style="padding-top:0">
+  <div class="wrap sec">
+    <h2>Beyond the field</h2>
+    <div>
+    <div class="life">
+      <div class="txt">
+        <p>Originally from Pakistan, I studied agronomy in Faisalabad before moving to Italy for my master's and now my PhD in Bologna.</p>
+        <p>Outside research I play seasonal cricket with Bologna Cricket Club and like to travel around Europe.</p>
+      </div>
+      <figure><img src="img/london-bridge.jpg" alt="By the Thames in front of Tower Bridge, London" width="720" height="628" loading="lazy"></figure>
+      <figure><img src="img/london-eye.jpg" alt="On the South Bank at night with the London Eye behind" width="560" height="700" loading="lazy"></figure>
+    </div>
+    <div class="gal">
+      <div class="filter" role="group" aria-label="Filter photos" id="galfilter"></div>
+      <ul class="grid" id="galgrid"></ul>
+    </div>
+    </div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <div class="lbbar"><button type="button" id="lbprev" aria-label="Previous photo">‹</button><button type="button" id="lbclose">Close</button><button type="button" id="lbnext" aria-label="Next photo">›</button></div>
+</dialog>
+
+<style>
+.foot{background:var(--green);color:#e8f1eb}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.foot h2{font-size:clamp(30px,4vw,44px);color:#fff}
+.foot p{margin:12px 0 0;max-width:52ch;color:#cfe0d5}
+.foot dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:15px}
+.foot dt{color:#a9c4b4}
+.foot dd{margin:0;overflow-wrap:anywhere}
+.foot a{color:#fff}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:13px;color:#a9c4b4}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk about fields, sensors and data.</h2>
+      <p>Open to collaborations on precision spraying, irrigation, soil sensing and agricultural robotics, and happy to hear from students interested in these topics.</p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:m.mahmood@unibo.it">m.mahmood@unibo.it</a></dd>
+      <dt>Web</dt><dd><a href="https://www.unibo.it/sitoweb/m.mahmood">unibo.it/sitoweb/m.mahmood</a></dd>
+      <dt>Address</dt><dd>Department of Agricultural and Food Sciences (DISTAL), Viale Fanin 50, Bologna, Italy</dd>
+      <dt>Research</dt><dd><a href="https://scholar.google.com/citations?user=Y4HiUmcAAAAJ">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Muhammad-Huzaifa-Mahmood">ResearchGate</a> · <a href="https://orcid.org/0000-0001-7303-1500">ORCID</a></dd>
+      <dt>Social</dt><dd><a href="https://www.linkedin.com/in/ranahuzaifa147/">LinkedIn</a> · <a href="https://x.com/ranahuzaifa147">X</a> · <a href="https://www.facebook.com/RanaHuzaifa147/">Facebook</a> · <a href="https://www.instagram.com/ranahuzaifa147/">Instagram</a></dd>
+    </dl>
+    <div class="copy">© 2026 Muhammad Huzaifa Mahmood · Bologna</div>
+  </div>
+</footer>
+
+<script>
+{
+  // Illustrative conductivity map
+  const svg = document.getElementById('ec');
+  const ramp = ['#f3e27a','#c9dc6e','#8fca72','#4fae7f','#2a8a85','#22607a'];
+  const W = 1200, H = 420, c = 15;
+  const f = (x, y) =>
+    Math.sin(x*0.0062 + 0.8)*0.55 + Math.cos(y*0.017 + x*0.0021)*0.45 +
+    Math.sin((x + y*1.6)*0.0045)*0.35 + 1.1*Math.exp(-(((x-860)/170)**2) - (((y-150)/110)**2)) -
+    0.8*Math.exp(-(((x-260)/150)**2) - (((y-300)/90)**2));
+  let cells = '';
+  for (let y = 0; y < H; y += c) for (let x = 0; x < W; x += c) {
+    const v = f(x + c/2, y + c/2);
+    const k = Math.max(0, Math.min(5, Math.floor((v + 1.4) / 0.62)));
+    cells += `<rect x="${x}" y="${y}" width="${c+0.6}" height="${c+0.6}" fill="${ramp[k]}"/>`;
+  }
+  let path = 'M 30 30';
+  for (let i = 0, y = 30; y <= 400; y += 48, i++) path += ` L ${i%2 ? 30 : 1170} ${y} L ${i%2 ? 30 : 1170} ${y+48}`;
+  const pts = [[150,80],[420,130],[700,70],[980,110],[1100,260],[820,220],[560,250],[300,210],[120,340],[460,360],[760,350],[1040,370]];
+  const dots = pts.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join('');
+  svg.innerHTML = `<g opacity=".95">${cells}</g>
+    <path d="${path}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-dasharray="5 7"/>
+    <rect width="${W}" height="${H}" fill="url(#shade)"/>${dots}
+    <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#1d4a34" stop-opacity="0"/><stop offset="1" stop-color="#1d4a34" stop-opacity=".55"/></linearGradient></defs>`;
+
+  // Publications, from the CV (edit here)
+  const groups = {sub:'Submitted', ch:'Book chapters', art:'Journal articles', conf:'Conference papers and abstracts'};
+  const P = [
+    {g:'sub', y:'Sub.', a:'Baldi, E., Quartieri, M., Chiarelli, G., Rinaldi, J., Mahmood, M. H., Larocca, G. N., Pasini, M., Baiardi, A., Francia, M., Golfarelli, M., & Toselli, M.', t:'The SMARTER precision irrigation system improves water-use efficiency in pear and kiwifruit orchards by optimizing the wetted soil volume.', v:'Precision Agriculture (submitted).'},
+    {g:'sub', y:'Sub.', a:'Gioelli, F., Sozzi, A., Resecco, M., Mahmood, M. H., Bozzer, C., Mozzanini, E., Marucco, P., & Grella, M.', t:'Implementing variable rate application sprayer algorithm: How to identify the spray application rate according to canopy density.', v:'Manuscript submitted. AGRITECH project.'},
+
+    {g:'ch', y:'2026', a:'Sabir, R. M., Ali, K., Shoaib, M., Mahmood, M. H., Muhammad, N. E., Arif, M. S., & Azam, S.', t:'Climate change mitigation and adaptation for natural resources management.', v:'In S. A. Bandh & F. A. Malla (Eds.), Sustainable agriculture and economic practices (pp. 467–501). Springer.', d:'10.1007/978-3-032-23985-3_21'},
+    {g:'ch', y:'2026', a:'Sabir, R. M., Malik, A., Mahmood, M. H., Tanveer, H., Anjum, L., & Safdar, M.', t:'AI-driven applications in precision agriculture for sustainable crop production.', v:'In S. A. Bandh & F. A. Malla (Eds.), Innovations, technologies, and economic models for sustainable agriculture (pp. 151–186). Springer.', d:'10.1007/978-3-032-23993-8_7'},
+    {g:'ch', y:'2025', a:'Mahmood, M. H., Nishtar, Z., Basharat, U., Sabir, R. M., Al Ansari, M. S., Munir, M., Nawaz, N., Muhammad, N. E., Abbas, A., & Maqsood, M.', t:'AI-driven solutions for water quality assessment.', v:'In J. Garwi & R. Masengu (Eds.), AI and ecological change for sustainable development (pp. 101–124). IGI Global Scientific Publishing.', d:'10.4018/979-8-3373-0680-3.ch004'},
+    {g:'ch', y:'2025', a:'Farooq, M. U., Murtaza, G., Mahmood, M. H., Rai, S. I., Tanveer, H., Haq, E. U., Muhammad, H., & Sabir, R. M. M.', t:'AI-powered solutions for sustainable water conservation.', v:'In AI and ecological change for sustainable development (pp. 473–512). IGI Global.', d:'10.4018/979-8-3373-0680-3.ch016'},
+    {g:'ch', y:'2025', a:'Sabir, R. M., Jawad, S., Malik, A., Ali, F., Mahmood, M. H., Tanveer, H., Shoaib, M., Quddos, Z., Arif, M. S., Azam, S., & Nawaz, N.', t:'AI in sustainable farming: Revolutionizing precision agriculture.', v:'In AI and ecological change for sustainable development (pp. 441–472). IGI Global.', d:'10.4018/979-8-3373-0680-3.ch015'},
+    {g:'ch', y:'2025', a:'Mahmood, M. H., Waseem, M., Abbas, M., Ahmad, M., & Ahmad, M.', t:'Harvesting data: The role of AI in smart farming and precision agriculture.', v:'In S. Mallik, S. Mathivanan, S. Sangeetha, & B. Soufiene (Eds.), Real-world applications of AI innovation (pp. 37–60). IGI Global Scientific Publishing.', d:'10.4018/979-8-3693-4252-7.ch003'},
+    {g:'ch', y:'2025', a:'Khan, H. A., Malik, A., Waheed, Q., Shahjahan, M., Khel, B. K. A., Gul, S., Mahmood, M. H., Hameed, A., Raza, A., & Anjum, S.', t:'Plant-mediated synthesis of biocompatible metal nanoparticles for sustainable agriculture.', v:'In S. Das, S. Khade, D. Roy, & K. Trivedi (Eds.), Synthesizing and characterizing plant-mediated biocompatible metal nanoparticles (pp. 141–176). IGI Global Scientific Publishing.', d:'10.4018/979-8-3693-6240-2.ch006'},
+
+    {g:'art', y:'2025', a:'Arshad, M. A., Akbar, B. A., Jawad, A., & Mahmood, M. H.', t:'Integrating environmental health and food security: The agronomist’s role in advancing sustainable agriculture and achieving UN Sustainable Development Goals.', v:'Plant, 13(2), 53–75.', d:'10.11648/j.plant.20251302.13'},
+    {g:'art', y:'2025', a:'Akbar, B. A., Arshad, M. A., Mahmood, M. H., Iqbal, N., Faisal, M., Umar, M., Khan, S., Murtaza, F., Rukh, S., Hayat, M. U., & Ayoub, H. M. A.', t:'The expression of Cry1ac in Gossypium hirsutum against chewing insects via Agrobacterium-mediated genetic transformation.', v:'Journal of Agriculture and Horticulture Research, 8(1), 1–10.'},
+    {g:'art', y:'2025', a:'Arshad, M. A., Ishaq, M. W., Siddique, M. B., & Mahmood, M. H.', t:'Organic weed management in soybean (Glycine max L.): Recent trends, challenges and future predictions.', v:'International Journal of Agricultural Sciences and Technology, 5(1), 1–20.', d:'10.51483/IJAGST.5.1.2025.1-20'},
+    {g:'art', y:'2025', a:'Arshad, M. A., Mahmood, M. H., Ishaq, M. W., Hayat, M. U., Khan, S., et al.', t:'Smart farming evolution: Integrating AI and precision agriculture for advanced weed management.', v:'Journal of Agriculture and Horticulture Research, 8(1), 1–13.'},
+    {g:'art', y:'2025', a:'Nawaz, H., Ishaq, M. W., Qadeer, S., Mahmood, M. H., Adeel, M., Anwar, I., Mazahr, M., Faisal, M., Arshad, M. A., Umar, M., & Zaheer, M.', t:'Assessing the threat: Parthenium adverse effects on biodiversity, human communities, and environmental integrity.', v:'Scholars Bulletin, 11(3), 21–41.', d:'10.36348/sb.2025.v11i03.001'},
+    {g:'art', y:'2025', a:'Rehman, A., Anwar, S., Siddiqa, F., Ahmad, S., Hassan, U., et al.', t:'Correlation between climate change and wheat yield and biomass: A literature-based analysis in Pakistan.', v:'Journal of Agriculture and Biology, 3(1), 234–247.', d:'10.55627/agribiol.003.01.1201'},
+    {g:'art', y:'2024', a:'Azmat, M., Haider, S., Mahmood, M. H., Siddiqa, F., Farwa, Ammara, G., Rehman, A. U., & Inqalabi, T. E. I.', t:'Evaluation of yield, growth potential and adaptability of ten pea lines under semi-arid conditions.', v:'Planta Animalia, 3(2), 97–106.'},
+    {g:'art', y:'2024', a:'Nasir, A. U. R., Ammara, G., Hussain, M. Z., Mahmood, M. H., Zia, F., Rashid, M., Badar, M. I., & Sohail, M.', t:'Economic analysis, yield optimization, and competition dynamics of groundnut/cereal fodder intercropping systems in Pakistan’s semi-arid tropics.', v:'Asian Plant Research Journal, 12(6), 57–68.', d:'10.9734/aprj/2024/v12i6281'},
+    {g:'art', y:'2024', a:'Rehman Sheikh, A., Wu-Chen, R. A., Matloob, A., Mahmood, M. H., & Javed, M.', t:'Nanoencapsulation of volatile plant essential oils: A paradigm shift in food industry practices.', v:'Food Innovation and Advances, 3(3), 305–319.', d:'10.48130/fia-0024-0028'},
+    {g:'art', y:'2021', a:'Ghafoor, F., Maqsood, Z., Liaqat, S., Masroor, A., Khan, F., Aslam, M., Liaqat, U., & Mahmood, M. H.', t:'Importance of cinnamon as a growth and immunity promoter in Ctenopharyngodon idella.', v:'Journal of Biological and Environmental Sciences, 18(3), 26–30.'},
+    {g:'art', y:'2019', a:'Haider, Z., Noor, M., Hassan, M. Z., Rubab, A., Mahmood, M. H., Shahzadi, K., Javaid, H., Mushtaq, H., Mushtaq, I., Shahid, S., Sajid, S. A., & Sajid, S. N.', t:'Physiological, medical importance and microscopic characterization of selected medicinal plants.', v:'Journal of Biological and Environmental Sciences, 15(3), 103–108.'},
+    {g:'art', y:'2019', a:'Chand, S. A., Hassan, M. Z., Azmi, U. R., Ilyas, M., Kanwal, I., Atif, G. M., Hameed, A., Haroon, A., Yasin, T., Mahmood, M. H., Zahoor, M. Y., & Aslam, M. N.', t:'Review on the use of recent molecular techniques to assess biodiversity in plants.', v:'Journal of Biological and Environmental Sciences, 15(4), 100–107.'},
+
+    {g:'conf', y:'2026', a:'Chiarelli, G., Quartieri, M., Rinaldi, J., Mahmood, M. H., Larocca, G. N., Baldi, E., Pasini, M., Baiardi, A., Francia, M., Golfarelli, M., & Toselli, M.', t:'SMARTER probe system for precision irrigation in pear tree orchards toward a higher water use efficiency in agricultural soil.', v:'EGU General Assembly 2026, Vienna, Austria.'},
+    {g:'conf', y:'2025', a:'Gioelli, F., Sozzi, A. J., Resecco, M., Mahmood, M. H., Bozzoli, C., Rinaldi, E., Mozzannini, E., Marcucci, P., & Grella, M.', t:'Implementing variable rate application sprayer algorithm: How to identify the spray application rate according to canopy density?', v:'Proceedings of the AIIA 2025 International Conference, Biosystems Engineering for the Green Transition (Paper 245), Reggio Calabria, Italy.'},
+    {g:'conf', y:'2024', a:'Sarwar, N., Raza, A., Ullah, I., Mahmood, M. H., & Anjum, L.', t:'Advancements in irrigation technologies and their effects on plant physiology and crop productivity: A systematic review.', v:'Proceedings of the 4th International Electronic Conference on Agronomy, 2–5 December 2024. MDPI, Basel.'},
+    {g:'conf', y:'2019', a:'Haroon, A., Yasin, T., Sabir, A., & Mahmood, M. H.', t:'Interlaboratory of percolate analysis for solidified waste.', v:'6th International Conference on Sustainable Agriculture in Changing Climate, University of the Poonch Rawalakot, 19–21 June 2019.'}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const me = s => esc(s).replace(/Mahmood, M\. ?H\./, '<b>$&</b>');
+  const filter = document.getElementById('filter'), list = document.getElementById('publist');
+  const keys = ['all', ...Object.keys(groups)];
+  filter.innerHTML = keys.map(k => `<button type="button" data-f="${k}" aria-pressed="${k==='all'}">${k==='all' ? 'All' : esc(groups[k].split(' ')[0] === 'Conference' ? 'Conference' : groups[k])}<span>${k==='all' ? P.length : P.filter(p => p.g===k).length}</span></button>`).join('');
+  const render = flt => {
+    list.innerHTML = Object.keys(groups).filter(g => flt==='all' || g===flt).map(g =>
+      `<div class="pubgroup"><h3>${esc(groups[g])}</h3><ul class="pubs">${P.filter(p => p.g===g).map(p =>
+        `<li><span class="yr">${esc(p.y)}</span><div><div class="t">${esc(p.t)}</div><div class="a">${me(p.a)}</div><div class="v">${esc(p.v)}${p.d ? ` <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>` : ''}</div></div></li>`
+      ).join('')}</ul></div>`).join('');
+  };
+  render('all');
+  filter.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    render(b.dataset.f);
+  });
+
+  // Photo gallery (edit here)
+  const cats = {field:'In the field', travel:'Travel', bologna:'Bologna', out:'Outings', cricket:'Cricket'};
+  const G = [
+    {c:'field', s:'heroic-vineyard', t:'Heroic vineyard'},
+    {c:'field', s:'pear', t:'Pear orchard'},
+    {c:'field', s:'kiwi-1', t:'Kiwifruit orchard, in protective headgear'},
+    {c:'field', s:'kiwi-2', t:'Kiwifruit orchard'},
+    {c:'field', s:'apple-cadriano', t:'Apple orchard, Cadriano'},
+    {c:'field', s:'walnut-1', t:'Walnut orchard'},
+    {c:'field', s:'walnut-2', t:'Walnut orchard'},
+    {c:'field', s:'field-sampling', t:'Field sampling with colleagues'},
+    {c:'field', s:'tillage', t:'Tillage at a field trial'},
+    {c:'travel', s:'budapest', t:'Budapest, Hungary'},
+    {c:'travel', s:'thessaloniki', t:'Aristotle University of Thessaloniki, Greece'},
+    {c:'travel', s:'tirana', t:'Tirana, Albania'},
+    {c:'travel', s:'venice', t:'Venice, Italy'},
+    {c:'travel', s:'pisa', t:'Pisa, Italy'},
+    {c:'travel', s:'turin', t:'Turin, Italy'},
+    {c:'bologna', s:'distal', t:'DISTAL, University of Bologna'},
+    {c:'bologna', s:'piazza-maggiore', t:'Piazza Maggiore, Bologna'},
+    {c:'bologna', s:'bologna-christmas', t:'Christmas in Bologna'},
+    {c:'out', s:'hike', t:'Hiking in the hills'},
+    {c:'out', s:'ferry', t:'Sunset from the ferry deck'},
+    {c:'cricket', s:'cricket-4', t:'Runner-up, 13th Annual Sports Festival cricket tournament, Carpi'},
+    {c:'cricket', s:'cricket-2', t:'Double trophy night with Star Club Bologna'},
+    {c:'cricket', s:'cricket-3', t:'Match award with Star Club Bologna'},
+    {c:'cricket', s:'cricket-1', t:'Match award'}
+  ];
+  const gf = document.getElementById('galfilter'), gg = document.getElementById('galgrid');
+  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
+  let shown = G, cur = 0;
+  gf.innerHTML = ['all', ...Object.keys(cats)].map(k => `<button type="button" data-f="${k}" aria-pressed="${k==='all'}">${k==='all' ? 'All' : esc(cats[k])}<span>${k==='all' ? G.length : G.filter(p => p.c===k).length}</span></button>`).join('');
+  const drawGal = f => {
+    shown = G.filter(p => f==='all' || p.c===f);
+    gg.innerHTML = shown.map((p, i) => `<li><button type="button" data-i="${i}" aria-label="Open photo: ${esc(p.t)}"><img src="img/g/${esc(p.s)}-t.jpg" alt="${esc(p.t)}" width="480" height="600" loading="lazy"><span>${esc(p.t)}</span></button></li>`).join('');
+  };
+  const show = i => {
+    cur = (i + shown.length) % shown.length;
+    const p = shown[cur];
+    lbimg.src = `img/g/${p.s}.jpg`; lbimg.alt = p.t; lbcap.textContent = p.t;
+  };
+  drawGal('all');
+  gf.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    gf.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    drawGal(b.dataset.f);
+  });
+  gg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    show(+b.dataset.i);
+    try { lb.showModal(); } catch (err) { lb.setAttribute('open', ''); }
+  });
+  document.getElementById('lbprev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('lbnext').addEventListener('click', () => show(cur + 1));
+  document.getElementById('lbclose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+}
+</script>
+</body>
+</html>
